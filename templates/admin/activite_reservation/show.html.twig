@@ -1,0 +1,44 @@
+{% extends 'admin/base.html.twig' %}
+{% import '_partials/_macros.html.twig' as m %}
+
+{% block title %}{{ reservation.reference }}{% endblock %}
+
+{% block body %}
+<a href="{{ path('admin_activite_reservation_index') }}" class="small text-decoration-none d-inline-block mb-2"><i class="bi bi-arrow-left"></i> Réservations d’activités</a>
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div><h1 class="page-title">{{ reservation.reference }} {{ m.status(reservation) }}</h1><div class="page-sub">Créée le {{ reservation.createdAt|date('d/m/Y H:i') }}</div></div>
+</div>
+<div class="row g-4">
+    <div class="col-xl-8">
+        <div class="card-x"><div class="card-x-header"><h2>Activité et séance</h2></div><div class="card-x-body">
+            <div class="d-flex gap-3 mb-3">
+                {% if reservation.activity.image %}<img src="{{ asset('uploads/activities/' ~ reservation.activity.image) }}" class="rounded-3" style="width:140px;height:96px;object-fit:cover" alt="">{% endif %}
+                <div><div class="small text-muted">{{ reservation.activity.category.name }}</div><a href="{{ path('admin_activite_show', {id: reservation.activity.id}) }}" class="h5 text-reset d-block">{{ reservation.activity.name }}</a>
+                    <div class="small"><i class="bi bi-calendar-event me-1"></i>{{ reservation.session.startsAt|date('d/m/Y H:i') }} – {{ reservation.session.endsAt|date('H:i') }}</div>
+                    <div class="small"><i class="bi bi-geo-alt me-1"></i>{{ reservation.activity.location }} · {{ reservation.participants }} participant(s)</div>
+                </div>
+            </div>
+            <table class="table table-sm mb-0">
+                <tr><td>{{ m.price(reservation.unitPrice) }} × {{ reservation.participants }} participant(s)</td><td class="text-end">{{ m.price(reservation.totalPrice) }}</td></tr>
+                <tr class="fw-bold"><td>Total enregistré</td><td class="text-end fs-5">{{ m.price(reservation.totalPrice) }}</td></tr>
+                <tr><td>Capacité occupée / restante</td><td class="text-end">{{ reservation.session.reservedParticipants }} / {{ reservation.session.capacity }} · {{ reservation.session.remainingCapacity }} restante(s)</td></tr>
+            </table>
+        </div></div>
+    </div>
+    <div class="col-xl-4">
+        <div class="card-x mb-4"><div class="card-x-header"><h2>Changer le statut</h2></div><div class="card-x-body d-grid gap-2">
+            {% for key, label in constant('App\\Entity\\ActiviteReservation::STATUSES') %}
+                <form method="post" action="{{ path('admin_activite_reservation_status', {id: reservation.id}) }}" class="d-grid">
+                    <input type="hidden" name="_token" value="{{ csrf_token('activity-booking-status' ~ reservation.id) }}"><input type="hidden" name="status" value="{{ key }}"><input type="hidden" name="from" value="show">
+                    <button class="btn {{ reservation.status == key ? 'btn-dark' : 'btn-outline-secondary' }}" {{ reservation.status == key ? 'disabled' }}>{{ label }}</button>
+                </form>
+            {% endfor %}
+        </div></div>
+        <div class="card-x"><div class="card-x-header"><h2>Client</h2></div><div class="card-x-body">
+            <div class="fw-semibold"><a href="{{ path('admin_user_show', {id: reservation.user.id}) }}" class="text-reset">{{ reservation.user.fullName }}</a></div>
+            <div class="small"><i class="bi bi-envelope me-1"></i>{{ reservation.user.email }}</div>
+            <div class="small"><i class="bi bi-telephone me-1"></i>{{ reservation.user.phone ?: '—' }}</div>
+        </div></div>
+    </div>
+</div>
+{% endblock %}

@@ -7,6 +7,7 @@ use App\Entity\User;
 use App\Form\ChangePasswordType;
 use App\Form\ProfileType;
 use App\Repository\ReservationRepository;
+use App\Repository\ActiviteReservationRepository;
 use App\Security\Voter\ReservationVoter;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
@@ -24,7 +25,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 class AccountController extends AbstractController
 {
     #[Route('', name: 'app_account', methods: ['GET'])]
-    public function index(ReservationRepository $reservations): Response
+    public function index(ReservationRepository $reservations, ActiviteReservationRepository $activityReservations): Response
     {
         /** @var User $user */
         $user = $this->getUser();
@@ -44,6 +45,7 @@ class AccountController extends AbstractController
 
         return $this->render('account/index.html.twig', [
             'upcoming' => array_slice($upcoming, 0, 3),
+            'upcomingActivities' => $activityReservations->upcomingForUser($user),
             'stats' => [
                 'total' => $all->count(),
                 'upcoming' => count($upcoming),

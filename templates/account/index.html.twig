@@ -27,6 +27,26 @@
     {% endfor %}
 </div>
 
+<div class="panel mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 mb-0">Prochaines activités</h2>
+        <a href="{{ path('app_account_activite_reservations') }}" class="small">Toutes mes activités</a>
+    </div>
+    {% for reservation in upcomingActivities %}
+        <a href="{{ path('app_account_activite_reservation_show', {reference: reservation.reference}) }}" class="resa-card text-reset text-decoration-none mb-3">
+            {% if reservation.activity.image %}<img src="{{ asset('uploads/activities/' ~ reservation.activity.image) }}" alt="" loading="lazy">{% else %}<span class="activity-avatar"><i class="bi {{ reservation.activity.category.icon }}"></i></span>{% endif %}
+            <div class="flex-grow-1">
+                <div class="d-flex justify-content-between gap-2"><strong>{{ reservation.activity.name }}</strong>{{ m.status(reservation) }}</div>
+                <div class="small text-muted-2">{{ reservation.session.startsAt|format_datetime('medium', 'short', locale: 'fr') }} · {{ reservation.participants }} participant(s)</div>
+            </div>
+            <strong class="text-nowrap">{{ m.price(reservation.totalPrice) }}</strong>
+        </a>
+    {% else %}
+        <div class="text-muted-2 small">Aucune activité à venir.</div>
+    {% endfor %}
+    <a href="{{ path('app_activite_index') }}" class="btn btn-outline-gold btn-sm mt-2">Découvrir les activités</a>
+</div>
+
 <div class="panel">
     <h2 class="h5 mb-3">Mes informations</h2>
     <dl class="row mb-0">

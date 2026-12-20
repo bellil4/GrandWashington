@@ -205,6 +205,10 @@ a:hover { color: var(--navy); }
     display: grid; place-items: center; font-size: 1.4rem; box-shadow: var(--shadow);
 }
 .service-card .card-body { padding: 2.2rem 1.4rem 1.5rem; }
+.activity-card .activity-placeholder { width: 100%; height: 100%; display: grid; place-items: center; color: var(--gold); font-size: 4rem; background: linear-gradient(135deg, var(--navy), var(--navy-3)); }
+.activity-detail-image { aspect-ratio: 16/10; object-fit: cover; }
+.activity-detail-placeholder { min-height: 260px; display: grid; place-items: center; color: var(--gold); font-size: 5rem; background: linear-gradient(135deg, var(--navy), var(--navy-3)); }
+.activity-avatar { flex: 0 0 110px; height: 80px; display: grid; place-items: center; border-radius: 12px; color: var(--gold); background: var(--sand); font-size: 1.8rem; }
 
 /* ---------- Features / témoignages ---------- */
 .feature { display: flex; gap: 1rem; }
@@ -328,6 +332,7 @@ a:hover { color: var(--navy); }
     .cta-band { padding: 2rem; }
     .resa-card { flex-direction: column; align-items: flex-start; }
     .resa-card img { width: 100%; height: 140px; }
+    .activity-avatar { width: 100%; height: 140px; flex-basis: auto; }
 }
 
 @media (max-width: 1199.98px) {

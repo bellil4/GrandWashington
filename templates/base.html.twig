@@ -32,6 +32,7 @@
                     <li class="nav-item"><a class="nav-link {{ route == 'app_home' ? 'active' }}" href="{{ path('app_home') }}">Accueil</a></li>
                     <li class="nav-item"><a class="nav-link {{ route starts with 'app_room' ? 'active' }}" href="{{ path('app_room_index') }}">Chambres &amp; Suites</a></li>
                     <li class="nav-item"><a class="nav-link {{ route == 'app_services' ? 'active' }}" href="{{ path('app_services') }}">Services &amp; Spa</a></li>
+                    <li class="nav-item"><a class="nav-link {{ route starts with 'app_activite' ? 'active' }}" href="{{ path('app_activite_index') }}">Activités</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ path('app_home') }}#contact">Contact</a></li>
                 </ul>
                 <ul class="navbar-nav align-items-lg-center gap-2">
@@ -94,6 +95,7 @@
                     <ul class="list-unstyled d-grid gap-2">
                         <li><a href="{{ path('app_room_index') }}">Chambres</a></li>
                         <li><a href="{{ path('app_services') }}">Spa &amp; services</a></li>
+                        <li><a href="{{ path('app_activite_index') }}">Activités</a></li>
                         <li><a href="{{ path('app_cart') }}">Mon panier</a></li>
                     </ul>
                 </div>
@@ -102,6 +104,7 @@
                     <ul class="list-unstyled d-grid gap-2">
                         <li><a href="{{ path('app_account') }}">Mon compte</a></li>
                         <li><a href="{{ path('app_account_reservations') }}">Réservations</a></li>
+                        {% if app.user %}<li><a href="{{ path('app_account_activite_reservations') }}">Mes activités</a></li>{% endif %}
                         <li><a href="{{ path('app_register') }}">Inscription</a></li>
                     </ul>
                 </div>
@@ -116,7 +119,7 @@
                 </div>
             </div>
             <div class="bottom d-flex flex-column flex-md-row justify-content-between gap-2">
-                <span>&copy; {{ 'now'|date('Y') }} {{ hotel_name }} — Projet Symfony · Développement d'applications sécurisées · Erij Yacoubi &amp; Zeineb Mamia Chaibi · TEKUP · ING-4-SSIR-B</span>
+                <span>&copy; {{ 'now'|date('Y') }} {{ hotel_name }} — Projet Symfony · Développement d'applications sécurisées · Erij Yacoubi &amp; Zeineb Mamia Chaibi &amp; Mohamed Amine Bellil  · TEKUP · ING-4-SSIR-B</span>
                 <span><i class="bi bi-shield-lock text-gold me-1"></i>Protection CSRF · XSS · Injection SQL</span>
             </div>
         </div>

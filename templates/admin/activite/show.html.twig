@@ -1,0 +1,54 @@
+{% extends 'admin/base.html.twig' %}
+{% import '_partials/_macros.html.twig' as m %}
+
+{% block title %}{{ activity.name }}{% endblock %}
+
+{% block body %}
+<a href="{{ path('admin_activite_index') }}" class="small text-decoration-none d-inline-block mb-2"><i class="bi bi-arrow-left"></i> Activités</a>
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div><h1 class="page-title">{{ activity.name }}</h1><div class="page-sub">{{ activity.category.name }} · {{ activity.location }} · créée le {{ activity.createdAt|date('d/m/Y') }}</div></div>
+    <div class="d-flex gap-2">
+        <a href="{{ path('app_activite_show', {slug: activity.slug}) }}" target="_blank" rel="noopener" class="btn btn-light"><i class="bi bi-eye me-1"></i>Voir sur le site</a>
+        <a href="{{ path('admin_activite_edit', {id: activity.id}) }}" class="btn btn-gold"><i class="bi bi-pencil me-1"></i>Modifier</a>
+        {% include 'admin/_delete_form.html.twig' with {action: path('admin_activite_delete', {id: activity.id}), id: activity.id, message: 'Supprimer définitivement cette activité ?'} %}
+    </div>
+</div>
+<div class="row g-4">
+    <div class="col-xl-4">
+        <div class="card-x"><div class="card-x-body">
+            {% if activity.image %}<img src="{{ asset('uploads/activities/' ~ activity.image) }}" class="thumb-lg w-100 mb-3" alt="{{ activity.name }}">{% endif %}
+            <div class="d-flex justify-content-between"><span class="badge text-bg-light">{{ m.price(activity.price) }} / personne</span><span class="badge {{ activity.available ? 'text-bg-success' : 'text-bg-secondary' }}">{{ activity.available ? 'Disponible' : 'Indisponible' }}</span></div>
+            <p class="small text-muted mt-3 mb-1">Accroche</p><p>{{ activity.shortDescription }}</p>
+            <p class="small text-muted mb-1">Description</p><p class="small">{{ activity.description|nl2br }}</p>
+            <div class="small text-muted">{{ activity.durationMinutes }} min · capacité par défaut {{ activity.capacity }} / séance · {{ activity.location }}</div>
+        </div></div>
+    </div>
+    <div class="col-xl-8">
+        <div class="card-x">
+            <div class="card-x-header"><h2>Séances programmées</h2><a href="{{ path('admin_activite_session_new', {activity: activity.id}) }}" class="btn btn-sm btn-gold"><i class="bi bi-plus-lg me-1"></i>Ajouter une séance</a></div>
+            <div class="table-responsive"><table class="table table-x">
+                <thead><tr><th>Date / horaire</th><th>Capacité</th><th>Places réservées</th><th>État</th><th class="text-end">Actions</th></tr></thead>
+                <tbody>
+                {% for session in activity.sessions %}
+                    <tr>
+                        <td>{{ session.startsAt|date('d/m/Y H:i') }} – {{ session.endsAt|date('H:i') }}</td>
+                        <td>{{ session.capacity }}</td>
+                        <td>{{ session.reservedParticipants }} · {{ session.remainingCapacity }} restante(s)</td>
+                        <td><span class="badge {{ session.available ? 'text-bg-success' : 'text-bg-secondary' }}">{{ session.available ? 'Ouverte' : 'Fermée' }}</span></td>
+                        <td class="text-end text-nowrap">
+                            <a class="btn btn-light btn-icon" href="{{ path('admin_activite_session_edit', {activity: activity.id, id: session.id}) }}" aria-label="Modifier la séance"><i class="bi bi-pencil"></i></a>
+                            <form method="post" action="{{ path('admin_activite_session_delete', {activity: activity.id, id: session.id}) }}" class="d-inline" data-confirm="Supprimer cette séance ?">
+                                <input type="hidden" name="_token" value="{{ csrf_token('activity-session-delete' ~ session.id) }}">
+                                <button class="btn btn-light btn-icon text-danger" aria-label="Supprimer la séance"><i class="bi bi-trash"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="5" class="text-center text-muted py-4">Aucune séance programmée.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table></div>
+        </div>
+    </div>
+</div>
+{% endblock %}

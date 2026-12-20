@@ -1,0 +1,89 @@
+{% extends 'base.html.twig' %}
+{% import '_partials/_macros.html.twig' as m %}
+
+{% block title %}{{ activity.name }}{% endblock %}
+{% block meta_description %}{{ activity.shortDescription }}{% endblock %}
+
+{% block body %}
+<header class="page-header">
+    <div class="container position-relative">
+        <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li><li class="breadcrumb-item"><a href="{{ path('app_activite_index') }}">Activités</a></li><li class="breadcrumb-item active">{{ activity.name }}</li></ol></nav>
+        <span class="eyebrow">{{ activity.category.name }}</span>
+        <h1>{{ activity.name }}</h1>
+        <p class="text-white-50 mb-0">{{ activity.shortDescription }}</p>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="panel p-0 overflow-hidden mb-4">
+                    {% if activity.image %}
+                        <img src="{{ asset('uploads/activities/' ~ activity.image) }}" alt="{{ activity.name }}" class="w-100 activity-detail-image">
+                    {% else %}
+                        <div class="activity-detail-placeholder"><i class="bi {{ activity.category.icon }}"></i></div>
+                    {% endif %}
+                </div>
+                <div class="panel">
+                    <h2 class="h4">À propos de l’activité</h2>
+                    <p class="text-muted-2 mb-4">{{ activity.description|nl2br }}</p>
+                    <div class="row g-3">
+                        <div class="col-sm-6"><div class="stat-mini"><strong>{{ activity.durationMinutes }} min</strong><span>Durée</span></div></div>
+                        <div class="col-sm-6"><div class="stat-mini"><strong>{{ activity.location }}</strong><span>Lieu</span></div></div>
+                        <div class="col-sm-6"><div class="stat-mini"><strong>{{ activity.capacity }}</strong><span>Capacité par séance</span></div></div>
+                        <div class="col-sm-6"><div class="stat-mini"><strong>{{ activity.available ? 'Disponible' : 'Indisponible' }}</strong><span>État actuel</span></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="panel mb-4" id="booking">
+                    <div class="d-flex justify-content-between align-items-start gap-3">
+                        <div><span class="eyebrow">Réservation</span><h2 class="h4">Choisissez une séance</h2></div>
+                        <div class="text-end"><div class="h4 mb-0">{{ m.price(activity.price) }}</div><small class="text-muted-2">par personne</small></div>
+                    </div>
+                    {% if not activity.available %}
+                        <div class="alert alert-secondary mt-3 mb-0">Cette activité n’est pas ouverte à la réservation pour le moment.</div>
+                    {% elseif app.user and (sessions is not empty or booking.vars.submitted) %}
+                        {{ form_start(booking, {attr: {'data-activity-booking': '', 'data-price': activity.price}}) }}
+                            {{ form_errors(booking) }}
+                            {{ form_row(booking.session) }}
+                            {{ form_row(booking.participants, {attr: {min: 1, max: 500, 'data-participants': ''}}) }}
+                            <div class="quote-box mt-3 mb-3">
+                                <div class="summary-line"><span>Prix unitaire</span><span>{{ m.price(activity.price) }}</span></div>
+                                <div class="summary-total"><span>Total estimé</span><span data-activity-total>{{ m.price(activity.price) }}</span></div>
+                                <small class="text-muted-2">Le prix définitif est recalculé côté serveur.</small>
+                            </div>
+                            <button class="btn btn-gold w-100"><i class="bi bi-calendar-check me-1"></i>Confirmer la réservation</button>
+                        {{ form_end(booking) }}
+                    {% elseif sessions is empty %}
+                        <div class="alert alert-light border mt-3 mb-0">Aucune séance à venir n’est actuellement disponible.</div>
+                    {% else %}
+                        <p class="text-muted-2 mt-3">Connectez-vous pour réserver une séance.</p>
+                        <a class="btn btn-gold w-100" href="{{ path('app_login') }}">Connexion</a>
+                    {% endif %}
+                </div>
+
+                <div class="panel">
+                    <h2 class="h5">Prochaines séances</h2>
+                    <div class="list-group list-group-flush">
+                        {% for session in sessions %}
+                            <div class="list-group-item px-0 d-flex justify-content-between gap-2">
+                                <span><i class="bi bi-calendar-event text-gold me-2"></i>{{ session.startsAt|date('d/m/Y H:i') }}</span>
+                                <span class="small text-nowrap">{{ session.remainingCapacity }} place(s)</span>
+                            </div>
+                        {% else %}
+                            <p class="text-muted-2 mb-0">Aucune séance programmée pour le moment.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('js/activities.js') }}"></script>
+{% endblock %}

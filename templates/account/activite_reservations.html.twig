@@ -1,0 +1,45 @@
+{% extends 'account/_layout.html.twig' %}
+{% import '_partials/_macros.html.twig' as m %}
+
+{% block title %}Mes réservations d’activités{% endblock %}
+
+{% block account_content %}
+<div class="panel">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <h2 class="h5 mb-0">Mes activités <span class="text-muted-2 fw-normal">({{ reservations.totalItemCount }})</span></h2>
+        <div class="d-flex flex-wrap gap-1">
+            <a href="{{ path('app_account_activite_reservations') }}" class="btn btn-sm {{ status is null ? 'btn-navy' : 'btn-light' }}">Toutes</a>
+            {% for key, label in constant('App\\Entity\\ActiviteReservation::STATUSES') %}
+                <a href="{{ path('app_account_activite_reservations', {statut: key}) }}" class="btn btn-sm {{ status == key ? 'btn-navy' : 'btn-light' }}">{{ label }}</a>
+            {% endfor %}
+        </div>
+    </div>
+    {% for reservation in reservations %}
+        <a href="{{ path('app_account_activite_reservation_show', {reference: reservation.reference}) }}" class="resa-card text-reset text-decoration-none mb-3">
+            {% if reservation.activity.image %}
+                <img src="{{ asset('uploads/activities/' ~ reservation.activity.image) }}" alt="" loading="lazy">
+            {% else %}
+                <span class="activity-avatar"><i class="bi {{ reservation.activity.category.icon }}"></i></span>
+            {% endif %}
+            <div class="flex-grow-1">
+                <div class="d-flex justify-content-between flex-wrap gap-2">
+                    <div><div class="small text-muted-2">{{ reservation.reference }}</div><div class="fw-semibold">{{ reservation.activity.name }}</div></div>
+                    {{ m.status(reservation) }}
+                </div>
+                <div class="small text-muted-2 mt-1 d-flex flex-wrap gap-3">
+                    <span><i class="bi bi-calendar-event me-1"></i>{{ reservation.session.startsAt|date('d/m/Y H:i') }}</span>
+                    <span><i class="bi bi-people me-1"></i>{{ reservation.participants }} participant(s)</span>
+                </div>
+            </div>
+            <div class="fw-bold text-nowrap">{{ m.price(reservation.totalPrice) }}</div>
+        </a>
+    {% else %}
+        <div class="empty-state">
+            <i class="bi bi-stars"></i>
+            <p class="mt-2 text-muted-2">Aucune réservation d’activité.</p>
+            <a href="{{ path('app_activite_index') }}" class="btn btn-gold btn-sm">Découvrir les activités</a>
+        </div>
+    {% endfor %}
+    <div class="d-flex justify-content-center mt-3">{{ knp_pagination_render(reservations) }}</div>
+</div>
+{% endblock %}
