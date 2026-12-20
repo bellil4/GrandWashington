@@ -5,7 +5,7 @@ Projet du module **Développement d'applications sécurisées** — thème **Hô
 
 **Université :** TEKUP — **Classe :** ING-4-SSIR-B — **Année universitaire :** 2026-2027
 
-**Réalisé par :** Erij Yacoubi et Zeineb Mamia Chaibi
+**Réalisé par :** Erij Yacoubi, Zeineb Mamia Chaibi et Mohamed Amine Bellil
 
 📄 Rapport de projet : [PDF](docs/Rapport-Grand-Washington-Hotel.pdf) · [Word](docs/Rapport-Grand-Washington-Hotel.docx)
 
