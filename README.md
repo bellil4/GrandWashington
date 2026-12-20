@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🏛️ Grand Washington Hotel & Spa — Réservation hôtelière (Symfony 7.4)
 
 Projet du module **Développement d'applications sécurisées** — thème **Hôtel** (équipe de 2).
@@ -144,3 +145,6 @@ src/
 templates/             Twig (site, admin, erreurs)
 public/css, public/js  Styles et scripts (sans script inline)
 ```
+=======
+# GrandWashington
+>>>>>>> c45c69c5fa1f9d68d3f0144b67b2d25b603e6c35
