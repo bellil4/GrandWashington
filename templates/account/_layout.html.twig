@@ -19,6 +19,7 @@
                     <div class="list-group">
                         <a href="{{ path('app_account') }}" class="list-group-item list-group-item-action {{ route == 'app_account' ? 'active' }}"><i class="bi bi-grid"></i>Tableau de bord</a>
                         <a href="{{ path('app_account_reservations') }}" class="list-group-item list-group-item-action {{ route starts with 'app_account_reservation' ? 'active' }}"><i class="bi bi-calendar2-check"></i>Mes réservations</a>
+                        <a href="{{ path('app_account_activite_reservations') }}" class="list-group-item list-group-item-action {{ route starts with 'app_account_activite_reservation' or route == 'app_account_activite_reservations' ? 'active' }}"><i class="bi bi-stars"></i>Mes activités</a>
                         <a href="{{ path('app_account_profile') }}" class="list-group-item list-group-item-action {{ route == 'app_account_profile' ? 'active' }}"><i class="bi bi-person-gear"></i>Profil &amp; sécurité</a>
                         <a href="{{ path('app_cart') }}" class="list-group-item list-group-item-action"><i class="bi bi-bag"></i>Mon panier {% if cart_count() %}<span class="badge text-bg-warning rounded-pill ms-1">{{ cart_count() }}</span>{% endif %}</a>
                         {% if is_granted('ROLE_ADMIN') %}

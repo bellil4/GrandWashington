@@ -27,6 +27,7 @@
 
         <div class="nav-section">Activité</div>
         <a class="nav-link {{ route starts with 'admin_reservation' ? 'active' }}" href="{{ path('admin_reservation_index') }}"><i class="bi bi-calendar2-check"></i>Réservations {% if pending %}<span class="badge rounded-pill text-bg-warning">{{ pending }}</span>{% endif %}</a>
+        <a class="nav-link {{ route starts with 'admin_activite_reservation' ? 'active' }}" href="{{ path('admin_activite_reservation_index') }}"><i class="bi bi-stars"></i>Réservations activités</a>
         <a class="nav-link {{ route starts with 'admin_user' ? 'active' }}" href="{{ path('admin_user_index') }}"><i class="bi bi-people"></i>Clients</a>
         <a class="nav-link {{ route starts with 'admin_review' ? 'active' }}" href="{{ path('admin_review_index') }}"><i class="bi bi-chat-square-heart"></i>Avis {% if pendingReviews %}<span class="badge rounded-pill text-bg-light">{{ pendingReviews }}</span>{% endif %}</a>
 
@@ -35,6 +36,8 @@
         <a class="nav-link {{ route starts with 'admin_category' ? 'active' }}" href="{{ path('admin_category_index') }}"><i class="bi bi-tags"></i>Catégories</a>
         <a class="nav-link {{ route starts with 'admin_amenity' ? 'active' }}" href="{{ path('admin_amenity_index') }}"><i class="bi bi-wifi"></i>Équipements</a>
         <a class="nav-link {{ route starts with 'admin_service' ? 'active' }}" href="{{ path('admin_service_index') }}"><i class="bi bi-stars"></i>Services &amp; Spa</a>
+        <a class="nav-link {{ (route starts with 'admin_activite_' and not route starts with 'admin_activite_reservation' and not route starts with 'admin_activite_categorie') ? 'active' }}" href="{{ path('admin_activite_index') }}"><i class="bi bi-trophy"></i>Activités</a>
+        <a class="nav-link {{ route starts with 'admin_activite_categorie' ? 'active' }}" href="{{ path('admin_activite_categorie_index') }}"><i class="bi bi-tags"></i>Catégories activités</a>
 
         <div class="nav-section">Site</div>
         <a class="nav-link" href="{{ path('app_home') }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i>Voir le site</a>

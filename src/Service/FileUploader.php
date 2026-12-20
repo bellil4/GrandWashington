@@ -56,7 +56,7 @@ class FileUploader
 
     private function dir(string $folder): string
     {
-        if (!in_array($folder, ['rooms', 'services'], true)) {
+        if (!in_array($folder, ['rooms', 'services', 'activities'], true)) {
             throw new \InvalidArgumentException('Dossier inconnu.');
         }
         return $this->uploadRoot.'/'.$folder;

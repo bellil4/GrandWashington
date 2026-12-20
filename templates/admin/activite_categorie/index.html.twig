@@ -1,0 +1,26 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Catégories d’activités{% endblock %}
+
+{% block body %}
+{% include 'admin/_page_header.html.twig' with {title: 'Catégories d’activités', subtitle: 'Organisez les loisirs proposés à vos clients.', new_path: path('admin_activite_categorie_new'), new_label: 'Nouvelle catégorie'} %}
+<div class="card-x"><div class="table-responsive"><table class="table table-x">
+    <thead><tr><th>Catégorie</th><th>Description</th><th>Activités</th><th>État</th><th class="text-end">Actions</th></tr></thead>
+    <tbody>
+    {% for category in categories %}
+        <tr>
+            <td><i class="bi {{ category.icon }} text-gold me-2"></i><strong>{{ category.name }}</strong></td>
+            <td>{{ category.description|default('—') }}</td>
+            <td>{{ category.activities|length }}</td>
+            <td><span class="badge {{ category.active ? 'text-bg-success' : 'text-bg-secondary' }}">{{ category.active ? 'Active' : 'Inactive' }}</span></td>
+            <td class="text-end text-nowrap">
+                <a class="btn btn-light btn-icon" href="{{ path('admin_activite_categorie_edit', {id: category.id}) }}"><i class="bi bi-pencil"></i></a>
+                {% include 'admin/_delete_form.html.twig' with {action: path('admin_activite_categorie_delete', {id: category.id}), id: category.id} %}
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="5" class="text-center text-muted py-4">Aucune catégorie.</td></tr>
+    {% endfor %}
+    </tbody>
+</table></div></div>
+{% endblock %}

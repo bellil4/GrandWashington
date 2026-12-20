@@ -66,11 +66,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Review::class, mappedBy: 'user', orphanRemoval: true)]
     private Collection $reviews;
 
+    /** @var Collection<int, ActiviteReservation> */
+    #[ORM\OneToMany(targetEntity: ActiviteReservation::class, mappedBy: 'user')]
+    #[ORM\OrderBy(['createdAt' => 'DESC'])]
+    private Collection $activityReservations;
+
     public function __construct()
     {
         $this->createdAt = new \DateTimeImmutable();
         $this->reservations = new ArrayCollection();
         $this->reviews = new ArrayCollection();
+        $this->activityReservations = new ArrayCollection();
     }
 
     public function getId(): ?int { return $this->id; }
@@ -154,6 +160,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     /** @return Collection<int, Review> */
     public function getReviews(): Collection { return $this->reviews; }
+
+    /** @return Collection<int, ActiviteReservation> */
+    public function getActivityReservations(): Collection { return $this->activityReservations; }
 
     public function __toString(): string { return $this->getFullName(); }
 }

@@ -1,0 +1,42 @@
+{% extends 'account/_layout.html.twig' %}
+{% import '_partials/_macros.html.twig' as m %}
+
+{% block title %}Réservation {{ reservation.reference }}{% endblock %}
+
+{% block account_content %}
+<a href="{{ path('app_account_activite_reservations') }}" class="small text-decoration-none d-inline-block mb-3"><i class="bi bi-arrow-left"></i> Mes activités</a>
+<div class="panel">
+    <div class="d-flex flex-column flex-md-row justify-content-between gap-3 mb-4">
+        <div><div class="small text-muted-2">Réservation d’activité</div><h2 class="h3 mb-1">{{ reservation.reference }}</h2><div class="small text-muted-2">Effectuée le {{ reservation.createdAt|date('d/m/Y H:i') }}</div></div>
+        {{ m.status(reservation) }}
+    </div>
+    <div class="row g-4 align-items-center">
+        <div class="col-md-5">
+            {% if reservation.activity.image %}
+                <img src="{{ asset('uploads/activities/' ~ reservation.activity.image) }}" class="w-100 rounded-4 activity-detail-image" alt="{{ reservation.activity.name }}">
+            {% else %}
+                <div class="activity-detail-placeholder rounded-4"><i class="bi {{ reservation.activity.category.icon }}"></i></div>
+            {% endif %}
+        </div>
+        <div class="col-md-7">
+            <span class="small text-gold fw-semibold">{{ reservation.activity.category.name }}</span>
+            <h3 class="h4">{{ reservation.activity.name }}</h3>
+            <p class="text-muted-2">{{ reservation.activity.location }} · {{ reservation.activity.durationMinutes }} min</p>
+            <div class="row g-2">
+                <div class="col-12"><div class="stat-mini py-2"><span>Date et horaire</span><div class="fw-semibold">{{ reservation.session.startsAt|date('d/m/Y H:i') }} – {{ reservation.session.endsAt|date('H:i') }}</div></div></div>
+                <div class="col-6"><div class="stat-mini py-2"><span>Participants</span><div class="fw-semibold">{{ reservation.participants }}</div></div></div>
+                <div class="col-6"><div class="stat-mini py-2"><span>Prix unitaire</span><div class="fw-semibold">{{ m.price(reservation.unitPrice) }}</div></div></div>
+            </div>
+        </div>
+    </div>
+    <hr class="my-4">
+    <div class="summary-line"><span>{{ reservation.activity.name }} × {{ reservation.participants }} participant(s)</span><span>{{ m.price(reservation.totalPrice) }}</span></div>
+    <div class="summary-total"><span>Total</span><span>{{ m.price(reservation.totalPrice) }}</span></div>
+    {% if is_granted('ACTIVITE_RESERVATION_CANCEL', reservation) %}
+        <form method="post" action="{{ path('app_account_activite_reservation_cancel', {reference: reservation.reference}) }}" class="mt-4" data-confirm="Annuler cette réservation d’activité ?">
+            <input type="hidden" name="_token" value="{{ csrf_token('cancel-activity-' ~ reservation.reference) }}">
+            <button class="btn btn-outline-danger"><i class="bi bi-x-circle me-1"></i>Annuler la réservation</button>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}

@@ -58,6 +58,16 @@
     </div>
 </div>
 
+<div class="card-x mb-4">
+    <div class="card-x-body d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div><h2 class="h5 mb-1">Activités de l’hôtel</h2><p class="small text-muted mb-0">{{ activityBookingsPending }} réservation(s) d’activité en attente.</p></div>
+        <div class="d-flex gap-2">
+            <a href="{{ path('admin_activite_index') }}" class="btn btn-light"><i class="bi bi-trophy me-1"></i>Gérer les activités</a>
+            <a href="{{ path('admin_activite_reservation_index', {status: 'pending'}) }}" class="btn btn-gold"><i class="bi bi-calendar-check me-1"></i>Voir les réservations</a>
+        </div>
+    </div>
+</div>
+
 <div class="row g-3 mb-4">
     <div class="col-xl-8">
         <div class="card-x h-100">

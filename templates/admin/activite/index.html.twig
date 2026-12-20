@@ -1,0 +1,49 @@
+{% extends 'admin/base.html.twig' %}
+{% import '_partials/_macros.html.twig' as m %}
+
+{% block title %}Activités{% endblock %}
+
+{% block body %}
+{% include 'admin/_page_header.html.twig' with {title: 'Activités', subtitle: activities.totalItemCount ~ ' activité(s) au catalogue.', new_path: path('admin_activite_new'), new_label: 'Nouvelle activité'} %}
+<div class="card-x mb-3">
+    <div class="card-x-header">
+        <form class="row g-2 filters flex-grow-1" method="get">
+            <div class="col-md-5"><input type="search" name="q" value="{{ q }}" class="form-control" placeholder="Nom de l’activité…" maxlength="60"></div>
+            <div class="col-md-4">
+                <select name="categorie" class="form-select">
+                    <option value="">Toutes les catégories</option>
+                    {% for category in categories %}<option value="{{ category.id }}" {{ categoryId == category.id ? 'selected' }}>{{ category.name }}</option>{% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3 d-flex gap-2"><button class="btn btn-dark flex-grow-1"><i class="bi bi-funnel"></i> Filtrer</button><a href="{{ path('admin_activite_index') }}" class="btn btn-light"><i class="bi bi-x-lg"></i></a></div>
+        </form>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-x">
+            <thead><tr><th></th><th>Activité</th><th>Catégorie</th><th>Prix</th><th>Capacité</th><th>État</th><th class="text-end">Actions</th></tr></thead>
+            <tbody>
+            {% for activity in activities %}
+                <tr>
+                    <td>{% if activity.image %}<img class="thumb" src="{{ asset('uploads/activities/' ~ activity.image) }}" alt="">{% else %}<span class="icon-preview"><i class="bi {{ activity.category.icon }}"></i></span>{% endif %}</td>
+                    <td><a href="{{ path('admin_activite_show', {id: activity.id}) }}" class="fw-semibold">{{ activity.name }}</a><div class="small text-muted">{{ activity.location }} · {{ activity.durationMinutes }} min</div></td>
+                    <td>{{ activity.category.name }}</td>
+                    <td class="fw-semibold">{{ m.price(activity.price) }}</td>
+                    <td>{{ activity.capacity }} / séance</td>
+                    <td><span class="badge rounded-pill {{ activity.available ? 'text-bg-success' : 'text-bg-secondary' }}">{{ activity.available ? 'Disponible' : 'Indisponible' }}</span></td>
+                    <td class="text-end text-nowrap">
+                        <a href="{{ path('admin_activite_edit', {id: activity.id}) }}" class="btn btn-light btn-icon" aria-label="Modifier"><i class="bi bi-pencil"></i></a>
+                        <form method="post" action="{{ path('admin_activite_toggle', {id: activity.id}) }}" class="d-inline">
+                            <input type="hidden" name="_token" value="{{ csrf_token('activity-toggle' ~ activity.id) }}">
+                            <button class="btn btn-light btn-icon" aria-label="{{ activity.available ? 'Désactiver' : 'Activer' }}"><i class="bi bi-power"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="7" class="text-center text-muted py-5">Aucune activité enregistrée.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="p-3 d-flex justify-content-center">{{ knp_pagination_render(activities) }}</div>
+</div>
+{% endblock %}
